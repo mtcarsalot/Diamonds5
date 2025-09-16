@@ -1,0 +1,25 @@
+---
+title: "carat is pretty much volume"
+format: html
+---
+
+```{r}
+library(ggplot2)
+library(dplyr)
+data("diamonds")
+
+diamonds %>%
+    mutate(volume = x * y * z) %>%
+    filter(volume < 1000) %>%
+    filter(price > 10) %>%
+    ggplot(aes(x = carat, y = volume, alpha = 0.1)) +
+  geom_point() +
+  labs(title = "Diamond Price vs Carat Weight",
+       x = "Carat",
+       y = "Price") +
+  theme_minimal()
+
+
+
+```
+
